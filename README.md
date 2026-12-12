@@ -147,17 +147,18 @@ The predictions depend on the dataset used for training. The dataset may not rep
 
 ---
 
+
 ## 📸 Application Screenshots
 
 Here are some screenshots of my EstateIQ project.
 
 ### 🏠 Property Price Prediction
-![Prediction Page](screenshots/prediction-page.png)
+![Prediction Page](screenshots/prediction_page.png)
 
 ### 📊 Analytics Dashboard
-![Analytics Dashboard](screenshots/dashboard.png)
+![Analytics Dashboard](screenshots/analytics_dashboard.png)
 
 ### 🗂️ Prediction History
-![Prediction History](screenshots/prediction-history.png)
+![Prediction History](screenshots/prediction_history.png)
 
 💻 *Developed as part of my academic project to explore the practical use of Python and Machine Learning in real estate price prediction.*
