@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateIQ | Prediction History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f3f7fa;
+    color: #10243b;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #16a99a;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #10243b;
+    font-weight: 600;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10243b, #17445a);
+    color: white;
+    padding: 50px 7%;
+}
+
+.hero small {
+    color: #70ded0;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin: 14px 0;
+}
+
+.hero p {
+    color: #c3d4df;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px #10243b0c;
+    overflow-x: auto;
+}
+
+.card h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th {
+    background: #10243b;
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf1f4;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #f0faf8;
+}
+
+.price {
+    color: #108d82;
+    font-weight: 800;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #718096;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #108d82;
+    font-weight: 700;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Estate<span>IQ.</span></div>
+    <a href="/">← Back to Predictor</a>
+</nav>
+
+<section class="hero">
+    <small>PROPERTY ANALYTICS</small>
+    <h1>Your Prediction History</h1>
+    <p>Review your previously generated property price estimates.</p>
+</section>
+
+<main class="container">
+
+<div class="card">
+
+    <h2>Saved Predictions</h2>
+    <p class="subtitle">Your estimates stored in the SQLite database.</p>
+
+    {% if records %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>City</th>
+                <th>Locality</th>
+                <th>Area (sq.ft.)</th>
+                <th>BHK</th>
+                <th>Bathrooms</th>
+                <th>Estimated Price</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for record in records %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.city }}</td>
+                <td>{{ record.locality }}</td>
+                <td>{{ record.area }}</td>
+                <td>{{ record.bhk }}</td>
+                <td>{{ record.baths }}</td>
+                <td class="price">
+                    ₹ {{ "%.2f"|format(record.predicted_price) }} L
+                </td>
+                <td>{{ record.created_at }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No predictions yet</h3>
+        <p>Your saved property estimates will appear here.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="/" class="back">+ Create New Prediction</a>
+
+</div>
+
+</main>
+
+<footer class="footer">
+    EstateIQ · Academic Machine Learning Project
+</footer>
+
+</body>
+</html>

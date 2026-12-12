@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateIQ | Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f7fa;
+    color: #10243b;
+}
+
+nav {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span { color: #16a99a; }
+
+nav a {
+    color: #10243b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header {
+    background: linear-gradient(120deg, #10243b, #17445a);
+    color: white;
+    padding: 45px 7%;
+}
+
+header h1 { margin: 0 0 10px; }
+
+header p { color: #c3d4df; }
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #10243b0b;
+}
+
+.card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.card h2 {
+    color: #108d82;
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.chart-card {
+    margin-top: 25px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #10243b0b;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f4;
+}
+
+th {
+    background: #10243b;
+    color: white;
+}
+
+.price {
+    color: #108d82;
+    font-weight: bold;
+}
+
+@media(max-width: 700px) {
+    .cards { grid-template-columns: 1fr; }
+    .chart-container { height: 250px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Estate<span>IQ.</span></div>
+    <div>
+        <a href="/">Predictor</a> &nbsp; | &nbsp;
+        <a href="/history">History</a>
+    </div>
+</nav>
+
+<header>
+    <h1>Analytics Dashboard</h1>
+    <p>Insights from your saved property predictions.</p>
+</header>
+
+<main class="container">
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Predictions</p>
+            <h2>{{ stats.total }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Average Estimated Price</p>
+            <h2>
+                {% if stats.average is not none %}
+                    ₹{{ "%.2f"|format(stats.average) }} L
+                {% else %}
+                    ₹0.00 L
+                {% endif %}
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Highest Estimated Price</p>
+            <h2>
+                {% if stats.highest is not none %}
+                    ₹{{ "%.2f"|format(stats.highest) }} L
+                {% else %}
+                    ₹0.00 L
+                {% endif %}
+            </h2>
+        </div>
+
+    </section>
+
+    <section class="chart-card">
+        <h3>Recent Prediction Overview</h3>
+        <p style="color:#718096;font-size:13px;">
+            Estimated prices of your latest 10 predictions.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+        </div>
+    </section>
+
+    <section class="chart-card">
+        <h3>Recent Predictions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>Locality</th>
+                    <th>Estimated Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for item in recent %}
+                <tr>
+                    <td>{{ item.city }}</td>
+                    <td>{{ item.locality }}</td>
+                    <td class="price">
+                        ₹{{ "%.2f"|format(item.predicted_price) }} L
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">No predictions available yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+<script>
+const labels = {{ recent | map(attribute='locality') | reverse | list | tojson }};
+const prices = {{ recent | map(attribute='predicted_price') | reverse | list | tojson }};
+new Chart(document.getElementById('priceChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Estimated Price (Lakhs)',
+            data: prices,
+            backgroundColor: '#16a99a',
+            borderRadius: 7
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Price (Lakhs)'
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
